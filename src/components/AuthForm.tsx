@@ -19,7 +19,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       if (mode === "signup") {
         const { data, error } = await sb.auth.signUp({
           email, password,
-          options: { emailRedirectTo: `${location.origin}/dashboard` },
+          options: { emailRedirectTo: `${location.origin}/auth/callback` },
         });
         if (error) throw error;
         if (data.session) router.push("/dashboard");

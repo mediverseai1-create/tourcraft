@@ -15,7 +15,7 @@ export function PasswordForm({ mode }: { mode: "forgot" | "reset" }) {
     try {
       const sb = supabaseBrowser();
       if (mode === "forgot") {
-        const { error } = await sb.auth.resetPasswordForEmail(value, { redirectTo: `${location.origin}/reset-password` });
+        const { error } = await sb.auth.resetPasswordForEmail(value, { redirectTo: `${location.origin}/auth/callback?next=/reset-password` });
         if (error) throw error;
         setMsg("If that email has an account, a reset link is on its way.");
       } else {
